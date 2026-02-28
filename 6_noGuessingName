@@ -1,0 +1,30 @@
+def no_guess():
+    import random
+    try:
+        attempt = 0
+        max_attempt = 3
+        while attempt < max_attempt:
+            print("num guesser!..")
+            num = int(input("\n enter your number from (1-10): "))
+            if 0 < num <= 10:
+                print("enter number only between 1 and 10")
+                guess = random.randint(1, 10)
+                print(guess)
+                attempt += 1
+                print("used one attempt!")
+                if guess > num:
+                    print("you lost your selected number is smaller..")
+                    break
+                elif guess < num:
+                    print("you won your selected number is bigger...")
+                    break
+                else:
+                    print("number is same draw!")
+                    break
+            else:
+                print("enter valid num ")
+        if attempt == max_attempt:
+            print("max limit reached")
+    except ValueError:
+        print("enter valid input!")
+no_guess()
